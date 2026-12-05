@@ -7,6 +7,9 @@
 #include "sl_sleeptimer.h"
 #include "sl_status.h"
 
+// VCOM TESTING
+#include "cli.h"
+
 /* Timers post work; the main loop owns processing. Keep handles alive globally. */
 static sl_sleeptimer_timer_handle_t period_timer;
 /* volatile makes ISR updates visible; atomic sections protect compound changes. */
@@ -68,6 +71,9 @@ void app_init(void)
   /* Latch startup failures so the sleep hooks leave the CPU available to debug. */
   app_stats.init_status = status;
   init_failed = status != SL_STATUS_OK;
+
+  // VCOM TESTING
+  cli_app_init();
 }
 
 void app_process_action(void)
